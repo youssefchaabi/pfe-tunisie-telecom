@@ -1,0 +1,66 @@
+<div class="dialog-container">
+  <div class="dialog-header">
+    <div class="header-content">
+      <mat-icon class="header-icon">edit</mat-icon>
+      <h2 mat-dialog-title>Modifier le profil</h2>
+    </div>
+    <button mat-icon-button class="close-button" (click)="onCancel()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+  
+  <mat-dialog-content>
+    <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+      <div class="form-grid">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Prénom</mat-label>
+          <input matInput formControlName="firstName" placeholder="Votre prénom">
+          <mat-icon matPrefix>person</mat-icon>
+          <mat-error *ngIf="profileForm.get('firstName')?.invalid">
+            {{ getErrorMessage('firstName') }}
+          </mat-error>
+        </mat-form-field>
+        
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Nom</mat-label>
+          <input matInput formControlName="lastName" placeholder="Votre nom">
+          <mat-icon matPrefix>person</mat-icon>
+          <mat-error *ngIf="profileForm.get('lastName')?.invalid">
+            {{ getErrorMessage('lastName') }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+      
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="email" placeholder="votre@email.com">
+        <mat-icon matPrefix>email</mat-icon>
+        <mat-error *ngIf="profileForm.get('email')?.invalid">
+          {{ getErrorMessage('email') }}
+        </mat-error>
+      </mat-form-field>
+      
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Téléphone</mat-label>
+        <input matInput type="tel" formControlName="phone" placeholder="+216 XX XXX XXX">
+        <mat-icon matPrefix>phone</mat-icon>
+      </mat-form-field>
+      
+      <div class="info-box">
+        <mat-icon>info</mat-icon>
+        <p>Les modifications seront appliquées immédiatement après validation.</p>
+      </div>
+    </form>
+  </mat-dialog-content>
+  
+  <mat-dialog-actions>
+    <button mat-stroked-button type="button" (click)="onCancel()" [disabled]="loading">
+      Annuler
+    </button>
+    <button mat-raised-button color="primary" (click)="onSubmit()" 
+            [disabled]="loading || profileForm.invalid">
+      <mat-spinner *ngIf="loading" diameter="20"></mat-spinner>
+      <span *ngIf="!loading">Enregistrer</span>
+    </button>
+  </mat-dialog-actions>
+</div>

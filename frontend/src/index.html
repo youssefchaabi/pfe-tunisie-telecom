@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Administration - Tunisie Télécom</title>
+  
+  <!-- Viewport -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  
+  <!-- Description -->
+  <meta name="description" content="Interface d'administration Tunisie Télécom - Gestion des clients et prédiction de churn">
+  <meta name="keywords" content="Tunisie Télécom, Administration, Dashboard, Churn Prediction">
+  <meta name="author" content="Tunisie Télécom">
+  
+  <!-- Theme Color -->
+  <meta name="theme-color" content="#6b21a8">
+  <meta name="msapplication-TileColor" content="#6b21a8">
+  
+  <!-- Preconnect to External Resources -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <!-- Accessibility -->
+  <meta name="color-scheme" content="light dark">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Administration - Tunisie Télécom">
+  <meta property="og:description" content="Interface d'administration Tunisie Télécom">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://admin.tunisie-telecom.tn">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Administration - Tunisie Télécom">
+  <meta name="twitter:description" content="Interface d'administration Tunisie Télécom">
+  
+  <!-- Security Headers -->
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+  <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+  
+  <!-- Preload Critical Resources -->
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&display=swap" as="style">
+  
+  <!-- Skip to Main Content Link (Accessibility) -->
+  <style>
+    .skip-to-main {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: #6b21a8;
+      color: white;
+      padding: 8px;
+      text-decoration: none;
+      z-index: 100;
+      font-weight: 600;
+    }
+
+    .skip-to-main:focus {
+      top: 0;
+    }
+
+    /* Loading State */
+    app-root {
+      display: block;
+      min-height: 100vh;
+      background-color: #f9fafb;
+    }
+
+    .app-loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #6b21a8 0%, #581c87 100%);
+    }
+
+    .app-loading-spinner {
+      width: 48px;
+      height: 48px;
+      border: 4px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .app-loading-text {
+      color: white;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px;
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    /* No JavaScript Warning -->
+    noscript {
+      display: block;
+      padding: 20px;
+      background-color: #fee2e2;
+      color: #991b1b;
+      font-family: system-ui, -apple-system, sans-serif;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <!-- Skip to Main Content Link -->
+  <a href="#main-content" class="skip-to-main">Aller au contenu principal</a>
+  
+  <!-- Root Component -->
+  <app-root id="main-content" role="application" aria-label="Application d'administration Tunisie Télécom">
+    <!-- Loading State -->
+    <div class="app-loading" aria-label="Chargement de l'application">
+      <div>
+        <div class="app-loading-spinner"></div>
+        <p class="app-loading-text">Chargement en cours...</p>
+      </div>
+    </div>
+  </app-root>
+
+  <!-- No JavaScript Warning -->
+  <noscript>
+    <p>Cette application nécessite JavaScript pour fonctionner. Veuillez activer JavaScript dans les paramètres de votre navigateur.</p>
+  </noscript>
+
+  <!-- Analytics (Optional) -->
+  <script>
+    // Google Analytics or other analytics code here
+    // window.dataLayer = window.dataLayer || [];
+    // function gtag(){dataLayer.push(arguments);}
+    // gtag('js', new Date());
+    // gtag('config', 'GA_MEASUREMENT_ID');
+  </script>
+</body>
+</html>

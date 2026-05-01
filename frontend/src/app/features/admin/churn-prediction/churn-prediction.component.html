@@ -1,0 +1,179 @@
+<div class="churn-container">
+  <!-- Header simplifié -->
+  <div class="page-header">
+    <div class="header-content">
+      <div class="header-left">
+        <mat-icon class="header-icon">psychology</mat-icon>
+        <div class="header-text">
+          <h1>Prédiction Churn</h1>
+          <p>Analyse prédictive avec intelligence artificielle</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Contenu principal -->
+  <div class="main-content">
+    <div class="content-wrapper">
+      <!-- Section Formulaire -->
+      <div class="form-section">
+        <div class="section-title">
+          <mat-icon>edit_note</mat-icon>
+          <h2>Données Client</h2>
+        </div>
+        
+        <form [formGroup]="predictionForm" (ngSubmit)="onSubmit()" class="prediction-form">
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="form-field">
+              <mat-label>Réclamations</mat-label>
+              <input matInput type="number" formControlName="nb_reclamation" min="0" max="10">
+              <mat-icon matPrefix>report_problem</mat-icon>
+              <mat-hint>0 à 10</mat-hint>
+            </mat-form-field>
+            
+            <mat-form-field appearance="outline" class="form-field">
+              <mat-label>Satisfaction</mat-label>
+              <input matInput type="number" formControlName="note_satisfaction" min="1" max="5">
+              <mat-icon matPrefix>star</mat-icon>
+              <mat-hint>1 à 5</mat-hint>
+            </mat-form-field>
+          </div>
+          
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="form-field">
+              <mat-label>Segment client</mat-label>
+              <mat-select formControlName="segment_client">
+                <mat-option *ngFor="let option of segmentOptions" [value]="option.value">
+                  {{ option.label }}
+                </mat-option>
+              </mat-select>
+              <mat-icon matPrefix>category</mat-icon>
+            </mat-form-field>
+            
+            <mat-form-field appearance="outline" class="form-field">
+              <mat-label>Type de service</mat-label>
+              <mat-select formControlName="type_service">
+                <mat-option *ngFor="let option of typeServiceOptions" [value]="option.value">
+                  {{ option.label }}
+                </mat-option>
+              </mat-select>
+              <mat-icon matPrefix>business_center</mat-icon>
+            </mat-form-field>
+          </div>
+          
+          <mat-form-field appearance="outline" class="form-field full-width">
+            <mat-label>Détail service</mat-label>
+            <mat-select formControlName="detail_service">
+              <mat-option *ngFor="let option of detailServiceOptions" [value]="option.value">
+                {{ option.label }}
+              </mat-option>
+            </mat-select>
+            <mat-icon matPrefix>settings</mat-icon>
+          </mat-form-field>
+          
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="form-field">
+              <mat-label>Nombre d'appels</mat-label>
+              <input matInput type="number" formControlName="nb_appels" min="0">
+              <mat-icon matPrefix>phone</mat-icon>
+            </mat-form-field>
+            
+            <mat-form-field appearance="outline" class="form-field">
+              <mat-label>État civil</mat-label>
+              <mat-select formControlName="etat_civil">
+                <mat-option *ngFor="let option of etatCivilOptions" [value]="option.value">
+                  {{ option.label }}
+                </mat-option>
+              </mat-select>
+              <mat-icon matPrefix>person</mat-icon>
+            </mat-form-field>
+          </div>
+          
+          <div class="form-actions">
+            <button mat-raised-button color="primary" type="submit" [disabled]="!predictionForm.valid || loading" class="btn-predict">
+              <mat-icon>analytics</mat-icon>
+              <span *ngIf="!loading">Analyser</span>
+              <span *ngIf="loading">Analyse...</span>
+            </button>
+            <button mat-stroked-button type="button" (click)="resetForm()" [disabled]="loading" class="btn-reset">
+              <mat-icon>refresh</mat-icon>
+              Réinitialiser
+            </button>
+          </div>
+        </form>
+      </div>
+      
+      <!-- Section Résultat -->
+      <div class="result-section" *ngIf="showResult && result">
+        <div class="section-title">
+          <mat-icon>assessment</mat-icon>
+          <h2>Résultat de l'Analyse</h2>
+        </div>
+        
+        <!-- Statut principal -->
+        <div class="status-card" [ngClass]="getRisqueClass()">
+          <mat-icon class="status-icon">{{ result.prediction === 1 ? 'warning' : 'check_circle' }}</mat-icon>
+          <h3>{{ result.statut }}</h3>
+          <p class="status-subtitle">{{ result.interpretation }}</p>
+        </div>
+        
+        <!-- Probabilités -->
+        <div class="probabilities-grid">
+          <div class="proba-card churn">
+            <div class="proba-header">
+              <mat-icon>trending_up</mat-icon>
+              <span>Risque de Churn</span>
+            </div>
+            <div class="proba-value">{{ result.proba_churn }}%</div>
+            <div class="proba-bar">
+              <div class="proba-fill" [style.width.%]="result.proba_churn"></div>
+            </div>
+          </div>
+          
+          <div class="proba-card non-churn">
+            <div class="proba-header">
+              <mat-icon>trending_down</mat-icon>
+              <span>Fidélité Client</span>
+            </div>
+            <div class="proba-value">{{ result.proba_non_churn }}%</div>
+            <div class="proba-bar">
+              <div class="proba-fill" [style.width.%]="result.proba_non_churn"></div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Recommandations -->
+        <div class="recommendations-card" *ngIf="result.proba_churn >= 40">
+          <div class="recommendations-header">
+            <mat-icon>lightbulb</mat-icon>
+            <h3>Actions Recommandées</h3>
+          </div>
+          <ul class="recommendations-list">
+            <li *ngIf="result.proba_churn >= 70">
+              <mat-icon>priority_high</mat-icon>
+              <span>Contact immédiat du client</span>
+            </li>
+            <li *ngIf="result.proba_churn >= 70">
+              <mat-icon>card_giftcard</mat-icon>
+              <span>Offre de fidélisation personnalisée</span>
+            </li>
+            <li *ngIf="result.proba_churn >= 40">
+              <mat-icon>support_agent</mat-icon>
+              <span>Amélioration du service client</span>
+            </li>
+            <li *ngIf="result.proba_churn >= 40">
+              <mat-icon>phone_in_talk</mat-icon>
+              <span>Suivi régulier et proactif</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Loading -->
+      <div class="loading-section" *ngIf="loading">
+        <mat-spinner diameter="50"></mat-spinner>
+        <p>Analyse en cours...</p>
+      </div>
+    </div>
+  </div>
+</div>

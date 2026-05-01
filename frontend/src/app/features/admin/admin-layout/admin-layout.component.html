@@ -1,0 +1,190 @@
+<mat-sidenav-container class="admin-layout-container">
+  <!-- Sidebar -->
+  <mat-sidenav
+    #sidenav
+    [opened]="sidenavOpened"
+    [mode]="'side'"
+    class="admin-sidenav">
+    
+    <div class="sidenav-header">
+      <div class="logo-section">
+        <mat-icon class="logo-icon">business</mat-icon>
+        <span class="logo-text" *ngIf="sidenavOpened">Tunisie Télécom</span>
+      </div>
+    </div>
+    
+    <mat-divider></mat-divider>
+    
+    <mat-nav-list class="nav-list">
+      <mat-list-item
+        *ngFor="let item of menuItems"
+        [class.active]="isActive(item.route)"
+        (click)="navigateTo(item.route)"
+        [matTooltip]="!sidenavOpened ? item.label : ''"
+        matTooltipPosition="right">
+        <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+        <span matListItemTitle *ngIf="sidenavOpened">{{ item.label }}</span>
+        <span matListItemMeta *ngIf="item.badge && sidenavOpened" class="badge">
+          {{ item.badge }}
+        </span>
+      </mat-list-item>
+    </mat-nav-list>
+    
+    <div class="sidenav-footer">
+      <mat-divider></mat-divider>
+      <mat-list-item (click)="goToUserDashboard()" [matTooltip]="!sidenavOpened ? 'Dashboard Utilisateur' : ''" matTooltipPosition="right">
+        <mat-icon matListItemIcon>home</mat-icon>
+        <span matListItemTitle *ngIf="sidenavOpened">Dashboard Utilisateur</span>
+      </mat-list-item>
+    </div>
+  </mat-sidenav>
+
+  <!-- Main Content -->
+  <mat-sidenav-content class="admin-content">
+    <!-- Toolbar -->
+    <mat-toolbar class="admin-toolbar">
+      <button mat-icon-button (click)="toggleSidenav()" class="menu-toggle">
+        <mat-icon>menu</mat-icon>
+      </button>
+      
+      <span class="toolbar-spacer"></span>
+      
+      <div class="toolbar-actions">
+        <button mat-icon-button class="notification-btn" matTooltip="Notifications" [matMenuTriggerFor]="notificationMenu">
+          <mat-icon [matBadge]="3" matBadgeColor="warn" matBadgeSize="small">notifications</mat-icon>
+        </button>
+        
+        <div class="user-profile-btn" [matMenuTriggerFor]="userMenu">
+          <div class="user-avatar">
+            <mat-icon>account_circle</mat-icon>
+          </div>
+          <div class="user-details">
+            <span class="user-name">{{ authService.currentUser()?.firstName }} {{ authService.currentUser()?.lastName }}</span>
+            <span class="user-role">{{ authService.currentUser()?.role }}</span>
+          </div>
+          <mat-icon class="dropdown-icon">expand_more</mat-icon>
+        </div>
+      </div>
+    </mat-toolbar>
+    
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-container" *ngIf="currentRoute !== '/admin'">
+      <nav class="breadcrumb">
+        <a routerLink="/admin" class="breadcrumb-item">
+          <mat-icon>home</mat-icon>
+          <span>Accueil Admin</span>
+        </a>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-item current">{{ getCurrentPageTitle() }}</span>
+      </nav>
+    </div>
+    
+    <!-- Page Content -->
+    <div class="page-content">
+      <router-outlet></router-outlet>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="admin-footer">
+      <p>© {{ currentYear }} Tunisie Télécom. Tous droits réservés.</p>
+    </footer>
+  </mat-sidenav-content>
+</mat-sidenav-container>
+
+<!-- Notification Menu -->
+<mat-menu #notificationMenu="matMenu" class="notification-menu" xPosition="before">
+  <ng-template matMenuContent>
+    <div class="notification-header">
+      <h3>Notifications</h3>
+      <span class="notification-count">3 nouvelles</span>
+    </div>
+    
+    <mat-divider></mat-divider>
+    
+    <button mat-menu-item class="notification-item unread">
+      <div class="notification-wrapper">
+        <mat-icon class="notification-icon info">info</mat-icon>
+        <div class="notification-content">
+          <p class="notification-title">Nouvelle mise à jour</p>
+          <span class="notification-time">Il y a 5 min</span>
+        </div>
+      </div>
+    </button>
+    
+    <button mat-menu-item class="notification-item unread">
+      <div class="notification-wrapper">
+        <mat-icon class="notification-icon success">check_circle</mat-icon>
+        <div class="notification-content">
+          <p class="notification-title">Analyse terminée</p>
+          <span class="notification-time">Il y a 1 heure</span>
+        </div>
+      </div>
+    </button>
+    
+    <button mat-menu-item class="notification-item unread">
+      <div class="notification-wrapper">
+        <mat-icon class="notification-icon warning">warning</mat-icon>
+        <div class="notification-content">
+          <p class="notification-title">Action requise</p>
+          <span class="notification-time">Il y a 2 heures</span>
+        </div>
+      </div>
+    </button>
+    
+    <mat-divider></mat-divider>
+    
+    <button mat-menu-item class="view-all-btn">
+      <div class="view-all-wrapper">
+        <span>Voir toutes les notifications</span>
+        <mat-icon>arrow_forward</mat-icon>
+      </div>
+    </button>
+  </ng-template>
+</mat-menu>
+
+<!-- User Menu -->
+<mat-menu #userMenu="matMenu" class="user-dropdown-menu" xPosition="before">
+  <ng-template matMenuContent>
+    <!-- 1. EN-TÊTE DU PROFIL (Header) -->
+    <div class="dropdown-header">
+      <!-- Ligne 1: Nom complet -->
+      <p class="user-fullname">{{ authService.currentUser()?.firstName }} {{ authService.currentUser()?.lastName }}</p>
+      
+      <!-- Ligne 2: Badge ADMIN -->
+      <span class="role-badge">{{ authService.currentUser()?.role }}</span>
+      
+      <!-- Ligne 3: Email -->
+      <p class="user-email">{{ authService.currentUser()?.email }}</p>
+    </div>
+    
+    <!-- 2. ÉLÉMENTS DU MENU (Liens) -->
+    <div class="dropdown-body">
+      <!-- Option 1: Mon profil -->
+      <button mat-menu-item (click)="goToProfile()" class="dropdown-item">
+        <mat-icon class="dropdown-icon">person_outline</mat-icon>
+        <div class="dropdown-text-container">
+          <span class="dropdown-title">Mon profil</span>
+          <span class="dropdown-subtitle">Gérer vos informations</span>
+        </div>
+      </button>
+      
+      <!-- Option 2: Dashboard utilisateur -->
+      <button mat-menu-item (click)="goToUserDashboard()" class="dropdown-item">
+        <mat-icon class="dropdown-icon">dashboard</mat-icon>
+        <div class="dropdown-text-container">
+          <span class="dropdown-title">Dashboard utilisateur</span>
+          <span class="dropdown-subtitle">Vue utilisateur</span>
+        </div>
+      </button>
+      
+      <!-- Option 3: Déconnexion -->
+      <button mat-menu-item (click)="logout()" class="dropdown-item logout-item">
+        <mat-icon class="dropdown-icon">logout</mat-icon>
+        <div class="dropdown-text-container">
+          <span class="dropdown-title">Déconnexion</span>
+          <span class="dropdown-subtitle">Se déconnecter du compte</span>
+        </div>
+      </button>
+    </div>
+  </ng-template>
+</mat-menu>

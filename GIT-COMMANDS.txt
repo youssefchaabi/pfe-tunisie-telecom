@@ -1,0 +1,81 @@
+# ============================================
+# COMMANDES GIT - ÉTAPE PAR ÉTAPE
+# ============================================
+
+# ÉTAPE 1: Initialiser Git dans le projet principal
+cd D:\Telecom
+git init
+
+# ÉTAPE 2: Configurer votre identité Git (si pas déjà fait)
+git config --global user.name "Votre Nom"
+git config --global user.email "votre.email@example.com"
+
+# ÉTAPE 3: Ajouter tous les fichiers
+git add .
+
+# ÉTAPE 4: Créer le premier commit
+git commit -m "Initial commit - PFE Tunisie Télécom - Système de prédiction churn"
+
+# ÉTAPE 5: Créer une branche main (si vous êtes sur master)
+git branch -M main
+
+# ÉTAPE 6: Ajouter le remote (remplacez VOTRE_USERNAME et VOTRE_REPO)
+# Pour le MONOREPO (tout ensemble):
+git remote add origin https://github.com/VOTRE_USERNAME/pfe-tunisie-telecom.git
+
+# ÉTAPE 7: Pousser le code
+git push -u origin main
+
+# ============================================
+# COMMANDES UTILES APRÈS
+# ============================================
+
+# Vérifier le statut
+git status
+
+# Voir l'historique
+git log --oneline
+
+# Créer une nouvelle branche pour développement
+git checkout -b develop
+
+# Ajouter des modifications
+git add .
+git commit -m "Description des modifications"
+git push origin develop
+
+# Fusionner develop dans main
+git checkout main
+git merge develop
+git push origin main
+
+# ============================================
+# SI VOUS VOULEZ 3 REPOS SÉPARÉS (OPTION 2)
+# ============================================
+
+# FRONTEND
+cd D:\Telecom\frontend
+git init
+git add .
+git commit -m "Initial commit - Frontend Angular"
+git branch -M main
+git remote add origin https://github.com/VOTRE_USERNAME/pfe-frontend.git
+git push -u origin main
+
+# BACKEND JAVA
+cd D:\Telecom\backend
+git init
+git add .
+git commit -m "Initial commit - Backend Spring Boot"
+git branch -M main
+git remote add origin https://github.com/VOTRE_USERNAME/pfe-backend-java.git
+git push -u origin main
+
+# BACKEND PYTHON
+cd D:\Telecom\backend-python
+git init
+git add .
+git commit -m "Initial commit - Backend Python Flask"
+git branch -M main
+git remote add origin https://github.com/VOTRE_USERNAME/pfe-backend-python.git
+git push -u origin main

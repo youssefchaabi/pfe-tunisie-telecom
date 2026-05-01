@@ -1,0 +1,51 @@
+<div class="admin-dashboard-content">
+  <div class="welcome-banner">
+    <div class="banner-content">
+      <div class="banner-text">
+        <h1>Bienvenue sur le portail d'administration</h1>
+        <p>Tunisie Télécom - Espace Administrateur</p>
+      </div>
+      <div class="banner-icon">
+        <mat-icon>admin_panel_settings</mat-icon>
+      </div>
+    </div>
+  </div>
+
+  <div class="cards-container">
+    <!-- Card 1: Tableau de bord -->
+    <mat-card class="admin-card card-dashboard" (click)="navigateTo('/admin/statistics')">
+      <mat-card-content>
+        <div class="card-header">
+          <div class="card-icon">
+            <mat-icon>dashboard</mat-icon>
+          </div>
+          <div class="card-badge">Power BI</div>
+        </div>
+        <h2>Tableau de bord</h2>
+        <p>Visualisations et analyses des données en temps réel avec Power BI</p>
+        <div class="card-footer">
+          <span class="card-link">Accéder au tableau de bord</span>
+          <mat-icon>arrow_forward</mat-icon>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Card 2: Prédiction Churn -->
+    <mat-card class="admin-card card-prediction" (click)="navigateTo('/admin/churn-prediction')">
+      <mat-card-content>
+        <div class="card-header">
+          <div class="card-icon">
+            <mat-icon>psychology</mat-icon>
+          </div>
+          <div class="card-badge">IA</div>
+        </div>
+        <h2>Prédiction Churn</h2>
+        <p>Analyse prédictive du taux d'attrition des clients avec intelligence artificielle</p>
+        <div class="card-footer">
+          <span class="card-link">Lancer la prédiction</span>
+          <mat-icon>arrow_forward</mat-icon>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

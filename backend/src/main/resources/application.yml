@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: pfe-backend-tunisie-telecom
+  
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/pfe_db
+      auto-index-creation: true
+  
+  security:
+    jwt:
+      secret-key: VGluaXNpZVRlbGVjb21QRkUyMDI0U2VjcmV0S2V5Rm9ySldUVG9rZW5HZW5lcmF0aW9uQW5kVmFsaWRhdGlvbkJhc2U2NEVuY29kZWQ=
+      expiration: 86400000
+      refresh-expiration: 604800000
+  
+  mail:
+    host: sandbox.smtp.mailtrap.io
+    port: 2525
+    username: 1282c7b75c2cb3
+    password: 20774b7de3225e
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+app:
+  frontend:
+    url: http://localhost:4200
+  mail:
+    from: noreply@tunisietelecom.tn
+    from-name: Tunisie Telecom
+
+logging:
+  level:
+    tn.telecom: DEBUG
+    org.springframework.security: DEBUG

@@ -1,0 +1,143 @@
+<div class="auth-page">
+  <div class="auth-split-container">
+    <!-- LEFT SIDE - Logo & Description -->
+    <div class="auth-left-side">
+      <div class="auth-left-content">
+        <div class="logo-container">
+          <svg class="logo-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M 50 20 L 70 40 L 60 40 L 60 70 L 40 70 L 40 40 L 30 40 Z" fill="currentColor"/>
+          </svg>
+          <h1 class="logo-text">Tunisie Télécom</h1>
+          <p class="logo-subtitle">Espace Client Sécurisé</p>
+        </div>
+        
+        <div class="auth-description">
+          <p>Accédez à votre espace personnel pour gérer vos services et consulter vos factures.</p>
+        </div>
+        
+        <div class="features-list">
+          <div class="feature-item">
+            <div class="icon">✓</div>
+            <span>Connexion sécurisée</span>
+          </div>
+          <div class="feature-item">
+            <div class="icon">✓</div>
+            <span>Gestion facile de vos services</span>
+          </div>
+          <div class="feature-item">
+            <div class="icon">✓</div>
+            <span>Support client 24/7</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- RIGHT SIDE - Login Form -->
+    <div class="auth-right-side">
+      <div class="auth-form-container">
+        <div class="form-header">
+          <h1>S'identifier</h1>
+          <p>Connectez-vous à votre compte Tunisie Télécom</p>
+        </div>
+        
+        <!-- Success Alert -->
+        <div *ngIf="successMessage" class="alert alert-success">
+          <div class="alert-icon">✓</div>
+          <div class="alert-content">
+            <div class="alert-message">{{ successMessage }}</div>
+          </div>
+        </div>
+        
+        <!-- Error Alert -->
+        <div *ngIf="errorMessage" class="alert alert-error">
+          <div class="alert-icon">✕</div>
+          <div class="alert-content">
+            <div class="alert-message">{{ errorMessage }}</div>
+          </div>
+        </div>
+        
+        <!-- Login Form -->
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form">
+          <!-- Email Field -->
+          <div class="form-group">
+            <label for="email">
+              Email
+              <span class="required">*</span>
+            </label>
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              placeholder="votre.email@tunisietelecom.tn"
+              [class.error]="isFieldInvalid('email')"
+              aria-label="Email"
+              aria-describedby="email-error"
+            />
+            <div *ngIf="isFieldInvalid('email')" id="email-error" class="error-text">
+              {{ getErrorMessage('email') }}
+            </div>
+          </div>
+          
+          <!-- Password Field -->
+          <div class="form-group">
+            <label for="password">
+              Mot de passe
+              <span class="required">*</span>
+            </label>
+            <div class="password-field">
+              <input
+                id="password"
+                [type]="hidePassword ? 'password' : 'text'"
+                formControlName="password"
+                placeholder="Entrez votre mot de passe"
+                [class.error]="isFieldInvalid('password')"
+                aria-label="Mot de passe"
+                aria-describedby="password-error"
+              />
+              <button
+                type="button"
+                class="toggle-password"
+                (click)="togglePasswordVisibility()"
+                [attr.aria-label]="hidePassword ? 'Afficher le mot de passe' : 'Masquer le mot de passe'"
+              >
+                {{ hidePassword ? '👁️' : '👁️‍🗨️' }}
+              </button>
+            </div>
+            <div *ngIf="isFieldInvalid('password')" id="password-error" class="error-text">
+              {{ getErrorMessage('password') }}
+            </div>
+          </div>
+          
+          <!-- Remember Me & Forgot Password -->
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div class="checkbox-group">
+              <input
+                id="rememberMe"
+                type="checkbox"
+                [(ngModel)]="rememberMe"
+                [ngModelOptions]="{standalone: true}"
+                aria-label="Se souvenir de moi"
+              />
+              <label for="rememberMe">Se souvenir de moi</label>
+            </div>
+            <a [routerLink]="['/auth/forgot-password']" class="btn btn-text">
+              Mot de passe oublié ?
+            </a>
+          </div>
+          
+          <!-- Submit Button -->
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="loading || loginForm.invalid"
+            [attr.aria-busy]="loading"
+          >
+            <span *ngIf="!loading">Se connecter</span>
+            <span *ngIf="loading" class="spinner"></span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

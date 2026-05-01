@@ -1,0 +1,213 @@
+═══════════════════════════════════════════════════════════════════
+  GUIDE DE DÉBOGAGE - MOT DE PASSE OUBLIÉ
+═══════════════════════════════════════════════════════════════════
+
+🔍 ÉTAPES DE DÉBOGAGE
+═══════════════════════════════════════════════════════════════════
+
+ÉTAPE 1 : Vérifier que le backend est démarré
+─────────────────────────────────────────────────────────────────
+1. Ouvrir un terminal
+2. Aller dans le dossier backend:
+   cd backend
+3. Démarrer le backend:
+   .\start-backend.bat
+4. Attendre le message: "Started PfeApplication in X.XXX seconds"
+5. Vérifier que le port 8080 est utilisé
+
+ÉTAPE 2 : Vérifier que MongoDB est démarré
+─────────────────────────────────────────────────────────────────
+1. Ouvrir MongoDB Compass
+2. Se connecter à: mongodb://localhost:27017
+3. Vérifier que la base "pfe_db" existe
+4. Vérifier que la collection "users" contient des utilisateurs
+
+ÉTAPE 3 : Vérifier qu'un utilisateur existe
+─────────────────────────────────────────────────────────────────
+1. Dans MongoDB Compass, ouvrir la collection "users"
+2. Chercher un utilisateur avec un email
+3. Noter l'email exact (ex: test@example.com)
+4. Utiliser CET EMAIL EXACT pour tester
+
+ÉTAPE 4 : Tester depuis le frontend
+─────────────────────────────────────────────────────────────────
+1. Ouvrir http://localhost:4200/login
+2. Cliquer sur "Mot de passe oublié"
+3. Entrer l'email EXACT d'un utilisateur existant
+4. Cliquer sur "Envoyer le lien"
+5. Ouvrir la console du navigateur (F12)
+6. Vérifier les logs dans l'onglet "Console"
+
+ÉTAPE 5 : Vérifier les logs du backend
+─────────────────────────────────────────────────────────────────
+Dans le terminal du backend, vous devriez voir:
+
+=================================================
+ENDPOINT /api/auth/forgot-password appelé
+Email reçu: test@example.com
+=================================================
+=================================================
+DEMANDE DE RÉINITIALISATION DE MOT DE PASSE
+Email reçu: test@example.com
+=================================================
+Utilisateur trouvé: true
+Utilisateur: test@example.com
+Token généré: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+Token sauvegardé dans MongoDB
+Email envoyé (vérifier les logs EmailService)
+=================================================
+=================================================
+EMAIL DE RÉINITIALISATION DE MOT DE PASSE
+=================================================
+À: test@example.com
+Sujet: Réinitialisation de votre mot de passe - Tunisie Télécom
+Lien de réinitialisation: http://localhost:4200/reset-password?token=xxx
+Token: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+=================================================
+
+ÉTAPE 6 : Copier le lien de réinitialisation
+─────────────────────────────────────────────────────────────────
+1. Dans les logs du backend, copier le lien complet:
+   http://localhost:4200/reset-password?token=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+2. Coller ce lien dans le navigateur
+3. Vous devriez voir la page de réinitialisation
+
+ÉTAPE 7 : Vérifier MongoDB
+─────────────────────────────────────────────────────────────────
+1. Dans MongoDB Compass, chercher la collection "password_reset_tokens"
+2. Vous devriez voir un document avec:
+   - userId: l'ID de l'utilisateur
+   - token: le token UUID
+   - expiryDate: date d'expiration (15 minutes)
+   - used: false
+   - createdAt: date de création
+
+═══════════════════════════════════════════════════════════════════
+🐛 PROBLÈMES COURANTS ET SOLUTIONS
+═══════════════════════════════════════════════════════════════════
+
+PROBLÈME 1 : "Rien ne se passe quand je clique"
+─────────────────────────────────────────────────────────────────
+CAUSE: Le backend n'est pas démarré ou pas accessible
+SOLUTION:
+1. Vérifier que le backend tourne sur http://localhost:8080
+2. Tester l'URL: http://localhost:8080/api/auth/forgot-password
+3. Vérifier les logs du backend
+
+PROBLÈME 2 : "Utilisateur non trouvé dans les logs"
+─────────────────────────────────────────────────────────────────
+CAUSE: L'email n'existe pas dans la base de données
+SOLUTION:
+1. Vérifier l'email exact dans MongoDB
+2. Attention aux espaces, majuscules/minuscules
+3. Créer un utilisateur si nécessaire:
+   - Aller sur /auth/register
+   - Créer un compte
+   - Utiliser cet email pour tester
+
+PROBLÈME 3 : "Erreur CORS"
+─────────────────────────────────────────────────────────────────
+CAUSE: Le backend n'autorise pas les requêtes depuis le frontend
+SOLUTION:
+1. Vérifier SecurityConfig.java
+2. Vérifier que l'URL http://localhost:4200 est autorisée
+3. Redémarrer le backend
+
+PROBLÈME 4 : "Token non sauvegardé dans MongoDB"
+─────────────────────────────────────────────────────────────────
+CAUSE: Problème de connexion MongoDB
+SOLUTION:
+1. Vérifier que MongoDB est démarré
+2. Vérifier la connexion dans application.yml:
+   mongodb://localhost:27017/pfe_db
+3. Redémarrer MongoDB et le backend
+
+PROBLÈME 5 : "Email non loggé"
+─────────────────────────────────────────────────────────────────
+CAUSE: Le service EmailService n'est pas appelé
+SOLUTION:
+1. Vérifier les logs du backend
+2. Chercher "EMAIL DE RÉINITIALISATION"
+3. Si absent, vérifier PasswordResetService.java
+
+═══════════════════════════════════════════════════════════════════
+🧪 TEST MANUEL AVEC CURL
+═══════════════════════════════════════════════════════════════════
+
+Tester directement l'API sans passer par le frontend:
+
+# 1. Tester l'endpoint forgot-password
+curl -X POST http://localhost:8080/api/auth/forgot-password \
+  -H "Content-Type: application/json" \
+  -d "{\"email\":\"test@example.com\"}"
+
+# Réponse attendue:
+{
+  "message": "Si cet email existe dans notre système, vous recevrez un lien de réinitialisation dans quelques instants."
+}
+
+# 2. Vérifier les logs du backend
+# Vous devriez voir tous les logs de débogage
+
+# 3. Vérifier MongoDB
+use pfe_db
+db.password_reset_tokens.find().pretty()
+
+═══════════════════════════════════════════════════════════════════
+📋 CHECKLIST DE VÉRIFICATION
+═══════════════════════════════════════════════════════════════════
+
+Avant de tester:
+□ MongoDB est démarré (port 27017)
+□ Backend Java est démarré (port 8080)
+□ Frontend Angular est démarré (port 4200)
+□ Un utilisateur existe dans la base de données
+□ L'email de l'utilisateur est connu et exact
+
+Pendant le test:
+□ Console du navigateur ouverte (F12)
+□ Logs du backend visibles dans le terminal
+□ MongoDB Compass ouvert pour vérifier les tokens
+
+Après le test:
+□ Logs "ENDPOINT appelé" visibles dans le backend
+□ Logs "DEMANDE DE RÉINITIALISATION" visibles
+□ Logs "EMAIL DE RÉINITIALISATION" visibles
+□ Token visible dans MongoDB
+□ Lien de réinitialisation copié et testé
+
+═══════════════════════════════════════════════════════════════════
+🔧 COMMANDES UTILES
+═══════════════════════════════════════════════════════════════════
+
+# Vérifier si le backend est accessible
+curl http://localhost:8080/api/auth/forgot-password
+
+# Vérifier MongoDB
+mongosh
+use pfe_db
+db.users.find().pretty()
+db.password_reset_tokens.find().pretty()
+
+# Nettoyer les anciens tokens
+db.password_reset_tokens.deleteMany({})
+
+# Voir les logs du backend en temps réel
+# (dans le terminal où le backend tourne)
+
+═══════════════════════════════════════════════════════════════════
+📞 AIDE SUPPLÉMENTAIRE
+═══════════════════════════════════════════════════════════════════
+
+Si le problème persiste:
+
+1. Copier TOUS les logs du backend
+2. Copier TOUS les logs de la console du navigateur
+3. Faire une capture d'écran de MongoDB (collection users)
+4. Vérifier que l'email utilisé existe vraiment dans la base
+
+Le problème le plus courant est:
+→ L'email entré ne correspond pas exactement à un email dans la base
+→ Vérifier les espaces, majuscules/minuscules
+
+═══════════════════════════════════════════════════════════════════

@@ -1,0 +1,288 @@
+# ============================================
+# INSTRUCTIONS COMPLÈTES - GIT & GITHUB
+# ============================================
+
+## 🎯 RÉSUMÉ RAPIDE
+
+Vous avez 2 backends (Java + Python), donc 2 options:
+
+┌─────────────────────────────────────────────────────────┐
+│ OPTION 1: MONOREPO (RECOMMANDÉ) ✅                      │
+│ - 1 seul repo pour tout                                 │
+│ - Plus simple pour PFE                                  │
+│ - URL: github.com/username/pfe-tunisie-telecom         │
+└─────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────┐
+│ OPTION 2: MULTI-REPOS                                   │
+│ - 3 repos séparés                                       │
+│ - Plus complexe                                         │
+│ - URLs:                                                 │
+│   * github.com/username/pfe-frontend                    │
+│   * github.com/username/pfe-backend-java                │
+│   * github.com/username/pfe-backend-python              │
+└─────────────────────────────────────────────────────────┘
+
+---
+
+## 📝 ÉTAPES DÉTAILLÉES
+
+### PRÉPARATION (À FAIRE UNE SEULE FOIS)
+
+1. **Créer un compte GitHub** (si pas déjà fait)
+   → Allez sur https://github.com
+   → Cliquez "Sign up"
+
+2. **Installer Git** (si pas déjà fait)
+   → Windows: https://git-scm.com/download/win
+   → Vérifier: ouvrir CMD et taper "git --version"
+
+3. **Créer le(s) repo(s) sur GitHub**
+   
+   OPTION 1 (MONOREPO):
+   → Cliquez sur "+" en haut à droite
+   → "New repository"
+   → Nom: "pfe-tunisie-telecom"
+   → Description: "Système de prédiction churn - PFE 2026"
+   → Public ou Private (votre choix)
+   → ❌ NE PAS cocher "Initialize with README"
+   → Cliquez "Create repository"
+   
+   OPTION 2 (MULTI-REPOS):
+   → Répétez 3 fois pour:
+     * pfe-frontend
+     * pfe-backend-java
+     * pfe-backend-python
+
+---
+
+## 🚀 MÉTHODE AUTOMATIQUE (FACILE)
+
+1. **Double-cliquez sur**: push-to-git.bat
+
+2. **Suivez les instructions** à l'écran
+
+3. **C'est tout!** ✅
+
+---
+
+## 💻 MÉTHODE MANUELLE (OPTION 1 - MONOREPO)
+
+Ouvrez PowerShell ou CMD dans D:\Telecom et tapez:
+
+```powershell
+# 1. Initialiser Git
+git init
+
+# 2. Configurer votre identité
+git config user.name "Votre Nom"
+git config user.email "votre.email@example.com"
+
+# 3. Ajouter tous les fichiers
+git add .
+
+# 4. Vérifier ce qui sera ajouté
+git status
+
+# 5. Premier commit
+git commit -m "Initial commit - PFE Tunisie Télécom"
+
+# 6. Créer la branche main
+git branch -M main
+
+# 7. Ajouter le remote (REMPLACEZ VOTRE_USERNAME)
+git remote add origin https://github.com/VOTRE_USERNAME/pfe-tunisie-telecom.git
+
+# 8. Pousser vers GitHub
+git push -u origin main
+```
+
+---
+
+## 🔍 VÉRIFICATION
+
+Après le push, vérifiez sur GitHub que vous voyez:
+
+```
+pfe-tunisie-telecom/
+├── frontend/
+├── backend/
+├── backend-python/
+├── .gitignore
+├── README.md
+└── (autres fichiers)
+```
+
+---
+
+## ⚠️ FICHIERS SENSIBLES
+
+Ces fichiers NE DOIVENT PAS être sur GitHub:
+
+❌ backend/.env
+❌ backend/application-local.yml
+❌ backend-python/.env
+❌ frontend/node_modules/
+❌ backend/target/
+❌ *.log
+
+Ils sont déjà dans .gitignore, mais vérifiez avec:
+```bash
+git status
+```
+
+Si vous voyez un fichier sensible:
+```bash
+git rm --cached chemin/vers/fichier
+git commit -m "Remove sensitive file"
+git push
+```
+
+---
+
+## 📊 STRUCTURE RECOMMANDÉE
+
+### MONOREPO (Option 1):
+```
+pfe-tunisie-telecom/
+├── .gitignore                    ← Ignore global
+├── README.md                     ← Documentation principale
+├── GIT-COMMANDS.txt             ← Commandes Git
+├── GUIDE-GIT.txt                ← Guide complet
+├── push-to-git.bat              ← Script automatique
+│
+├── frontend/
+│   ├── .gitignore               ← Ignore Angular
+│   ├── src/
+│   ├── package.json
+│   └── ...
+│
+├── backend/
+│   ├── .gitignore               ← Ignore Java
+│   ├── src/
+│   ├── pom.xml
+│   └── ...
+│
+└── backend-python/
+    ├── .gitignore               ← Ignore Python
+    ├── app.py
+    ├── requirements.txt
+    └── ...
+```
+
+---
+
+## 🔄 WORKFLOW QUOTIDIEN
+
+Après avoir fait des modifications:
+
+```bash
+# 1. Voir les changements
+git status
+
+# 2. Ajouter les fichiers modifiés
+git add .
+
+# 3. Commiter
+git commit -m "Description claire des modifications"
+
+# 4. Pousser
+git push origin main
+```
+
+---
+
+## 📝 EXEMPLES DE MESSAGES DE COMMIT
+
+✅ BONS:
+- "Ajout: système d'authentification JWT"
+- "Fix: correction bug reset password"
+- "Update: amélioration design sidebar"
+- "Refactor: optimisation code ML"
+- "Docs: mise à jour README"
+
+❌ MAUVAIS:
+- "update"
+- "fix bug"
+- "changes"
+- "test"
+
+---
+
+## 🆘 PROBLÈMES COURANTS
+
+### Erreur: "remote origin already exists"
+```bash
+git remote remove origin
+git remote add origin https://github.com/username/repo.git
+```
+
+### Erreur: "failed to push"
+```bash
+git pull origin main --rebase
+git push origin main
+```
+
+### Erreur: "Permission denied"
+→ Vérifiez que vous avez les droits sur le repo
+→ Vérifiez votre username/email Git
+
+### Fichier sensible commité par erreur
+```bash
+git rm --cached fichier_sensible
+echo "fichier_sensible" >> .gitignore
+git commit -m "Remove sensitive file"
+git push origin main
+```
+
+---
+
+## 🎓 POUR VOTRE PFE
+
+N'oubliez pas de personnaliser le README.md avec:
+
+✅ Votre nom complet
+✅ Nom de l'encadrant
+✅ Établissement
+✅ Année universitaire 2025-2026
+✅ Description détaillée du projet
+✅ Technologies utilisées
+✅ Instructions d'installation
+✅ Captures d'écran (optionnel)
+
+---
+
+## 📞 RESSOURCES
+
+- Documentation Git: https://git-scm.com/doc
+- GitHub Guides: https://guides.github.com
+- Git Cheat Sheet: https://education.github.com/git-cheat-sheet-education.pdf
+
+---
+
+## ✅ CHECKLIST FINALE
+
+Avant de considérer que c'est terminé:
+
+□ Repo créé sur GitHub
+□ .gitignore en place (4 fichiers)
+□ README.md personnalisé
+□ Code poussé sur GitHub
+□ Pas de fichiers sensibles (.env, etc.)
+□ Testé le clone sur un autre dossier
+□ URL du repo notée quelque part
+
+---
+
+## 🎉 FÉLICITATIONS!
+
+Votre code est maintenant sur GitHub et prêt à être partagé!
+
+URL de votre projet:
+https://github.com/VOTRE_USERNAME/pfe-tunisie-telecom
+
+Vous pouvez maintenant:
+- Partager le lien avec votre encadrant
+- Cloner sur d'autres machines
+- Collaborer avec d'autres
+- Suivre l'historique des modifications

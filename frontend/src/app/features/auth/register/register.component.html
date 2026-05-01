@@ -1,0 +1,261 @@
+<div class="auth-page">
+  <div class="auth-split-container">
+    <!-- LEFT SIDE - Logo & Description -->
+    <div class="auth-left-side">
+      <div class="auth-left-content">
+        <div class="logo-container">
+          <svg class="logo-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M 50 20 L 70 40 L 60 40 L 60 70 L 40 70 L 40 40 L 30 40 Z" fill="currentColor"/>
+          </svg>
+          <h1 class="logo-text">Tunisie Télécom</h1>
+          <p class="logo-subtitle">Rejoignez-nous</p>
+        </div>
+        
+        <div class="auth-description">
+          <p>Créez votre compte pour accéder à tous les services Tunisie Télécom et gérer vos abonnements facilement.</p>
+        </div>
+        
+        <div class="features-list">
+          <div class="feature-item">
+            <div class="icon">✓</div>
+            <span>Inscription rapide et sécurisée</span>
+          </div>
+          <div class="feature-item">
+            <div class="icon">✓</div>
+            <span>Accès à tous les services</span>
+          </div>
+          <div class="feature-item">
+            <div class="icon">✓</div>
+            <span>Support prioritaire</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- RIGHT SIDE - Register Form -->
+    <div class="auth-right-side">
+      <div class="auth-form-container">
+        <div class="form-header">
+          <h1>S'inscrire</h1>
+          <p>Créez votre compte Tunisie Télécom</p>
+        </div>
+        
+        <!-- Success Alert -->
+        <div *ngIf="successMessage" class="alert alert-success">
+          <div class="alert-icon">✓</div>
+          <div class="alert-content">
+            <div class="alert-message">{{ successMessage }}</div>
+          </div>
+        </div>
+        
+        <!-- Error Alert -->
+        <div *ngIf="errorMessage" class="alert alert-error">
+          <div class="alert-icon">✕</div>
+          <div class="alert-content">
+            <div class="alert-message">{{ errorMessage }}</div>
+          </div>
+        </div>
+        
+        <!-- Register Form -->
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="auth-form">
+          <!-- Name Fields -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">
+                Prénom
+                <span class="required">*</span>
+              </label>
+              <input
+                id="firstName"
+                type="text"
+                formControlName="firstName"
+                placeholder="Votre prénom"
+                [class.error]="isFieldInvalid('firstName')"
+                aria-label="Prénom"
+                aria-describedby="firstName-error"
+              />
+              <div *ngIf="isFieldInvalid('firstName')" id="firstName-error" class="error-text">
+                {{ getErrorMessage('firstName') }}
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="lastName">
+                Nom
+                <span class="required">*</span>
+              </label>
+              <input
+                id="lastName"
+                type="text"
+                formControlName="lastName"
+                placeholder="Votre nom"
+                [class.error]="isFieldInvalid('lastName')"
+                aria-label="Nom"
+                aria-describedby="lastName-error"
+              />
+              <div *ngIf="isFieldInvalid('lastName')" id="lastName-error" class="error-text">
+                {{ getErrorMessage('lastName') }}
+              </div>
+            </div>
+          </div>
+          
+          <!-- Email Field -->
+          <div class="form-group">
+            <label for="email">
+              Email
+              <span class="required">*</span>
+            </label>
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              placeholder="votre.email@tunisietelecom.tn"
+              [class.error]="isFieldInvalid('email')"
+              aria-label="Email"
+              aria-describedby="email-error"
+            />
+            <div *ngIf="isFieldInvalid('email')" id="email-error" class="error-text">
+              {{ getErrorMessage('email') }}
+            </div>
+          </div>
+          
+          <!-- Phone Field -->
+          <div class="form-group">
+            <label for="phone">
+              Téléphone
+              <span class="required">*</span>
+            </label>
+            <input
+              id="phone"
+              type="tel"
+              formControlName="phone"
+              placeholder="+216 XX XXX XXX"
+              [class.error]="isFieldInvalid('phone')"
+              aria-label="Téléphone"
+              aria-describedby="phone-error"
+            />
+            <div *ngIf="isFieldInvalid('phone')" id="phone-error" class="error-text">
+              {{ getErrorMessage('phone') }}
+            </div>
+          </div>
+          
+          <!-- Password Field -->
+          <div class="form-group">
+            <label for="password">
+              Mot de passe
+              <span class="required">*</span>
+            </label>
+            <div class="password-field">
+              <input
+                id="password"
+                [type]="hidePassword ? 'password' : 'text'"
+                formControlName="password"
+                placeholder="Minimum 8 caractères"
+                [class.error]="isFieldInvalid('password')"
+                aria-label="Mot de passe"
+                aria-describedby="password-error"
+              />
+              <button
+                type="button"
+                class="toggle-password"
+                (click)="togglePasswordVisibility()"
+                [attr.aria-label]="hidePassword ? 'Afficher le mot de passe' : 'Masquer le mot de passe'"
+              >
+                {{ hidePassword ? '👁️' : '👁️‍🗨️' }}
+              </button>
+            </div>
+            
+            <!-- Password Strength Indicator -->
+            <div *ngIf="registerForm.get('password')?.value" class="password-strength">
+              <div class="strength-bar">
+                <div 
+                  class="strength-fill" 
+                  [style.width.%]="getPasswordStrength()"
+                  [style.backgroundColor]="getPasswordStrengthColor()"
+                ></div>
+              </div>
+              <span class="strength-label" [style.color]="getPasswordStrengthColor()">
+                Force: {{ getPasswordStrengthLabel() }}
+              </span>
+            </div>
+            
+            <div *ngIf="isFieldInvalid('password')" id="password-error" class="error-text">
+              {{ getErrorMessage('password') }}
+            </div>
+          </div>
+          
+          <!-- Confirm Password Field -->
+          <div class="form-group">
+            <label for="confirmPassword">
+              Confirmer le mot de passe
+              <span class="required">*</span>
+            </label>
+            <div class="password-field">
+              <input
+                id="confirmPassword"
+                [type]="hideConfirmPassword ? 'password' : 'text'"
+                formControlName="confirmPassword"
+                placeholder="Confirmez votre mot de passe"
+                [class.error]="isFieldInvalid('confirmPassword') || registerForm.hasError('passwordMismatch')"
+                aria-label="Confirmer le mot de passe"
+                aria-describedby="confirmPassword-error"
+              />
+              <button
+                type="button"
+                class="toggle-password"
+                (click)="toggleConfirmPasswordVisibility()"
+                [attr.aria-label]="hideConfirmPassword ? 'Afficher le mot de passe' : 'Masquer le mot de passe'"
+              >
+                {{ hideConfirmPassword ? '👁️' : '👁️‍🗨️' }}
+              </button>
+            </div>
+            <div *ngIf="registerForm.hasError('passwordMismatch')" id="confirmPassword-error" class="error-text">
+              Les mots de passe ne correspondent pas
+            </div>
+            <div *ngIf="isFieldInvalid('confirmPassword')" id="confirmPassword-error" class="error-text">
+              {{ getErrorMessage('confirmPassword') }}
+            </div>
+          </div>
+          
+          <!-- Terms & Conditions -->
+          <div class="checkbox-group">
+            <input
+              id="agreedToTerms"
+              type="checkbox"
+              formControlName="agreedToTerms"
+              aria-label="J'accepte les conditions d'utilisation"
+            />
+            <label for="agreedToTerms">
+              J'accepte les
+              <a href="#" target="_blank">conditions d'utilisation</a>
+              et la
+              <a href="#" target="_blank">politique de confidentialité</a>
+            </label>
+          </div>
+          
+          <!-- Submit Button -->
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="loading || registerForm.invalid"
+            [attr.aria-busy]="loading"
+          >
+            <span *ngIf="!loading">S'inscrire</span>
+            <span *ngIf="loading" class="spinner"></span>
+          </button>
+        </form>
+        
+        <!-- Login Link -->
+        <div style="text-align: center; margin-top: 24px;">
+          <p style="color: #666; font-size: 14px; margin: 0;">
+            Vous avez déjà un compte ?
+            <a routerLink="/auth/login" class="btn btn-text" style="padding: 0; display: inline;">
+              Se connecter
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

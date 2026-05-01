@@ -1,0 +1,20 @@
+# ============================================
+# GITIGNORE PRINCIPAL - PFE TUNISIE TELECOM
+# ============================================
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.temp
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Documentation temporaire
+*.md.backup
